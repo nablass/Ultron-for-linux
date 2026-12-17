@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultron-linux"
+version = "0.2.0"
+description = "Local-first voice assistant for Linux (KDE / Wayland friendly)"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "faster-whisper>=1.0.0",
+  "sounddevice>=0.4.6",
+  "numpy>=1.26",
+  "requests>=2.31",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+voice   = ["piper-tts"]            # neural voice
+tray    = ["PySide6-Essentials"]   # tray icon + floating orb
+search  = ["ddgs"]                 # web search
+voiceid = ["sherpa-onnx"]          # only obey your voice
+
+[project.scripts]
+ultron = "ultron.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
